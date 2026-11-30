@@ -1,5 +1,4 @@
 using SailSight.Api.Helpers;
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -11,10 +10,9 @@ using SailSight.Shared.Dtos.Marks;
 
 namespace SailSight.Api.Controllers;
 
-[ApiVersion("1.0")]
 [ApiController]
 [Authorize]
-[Route("api/v{version:apiVersion}/[controller]")]
+[Route("api/v1/[controller]")]
 public class MarksController(AppDbContext db, ICurrentUser currentUser, RaceLegAnalysisService legAnalysis) : ControllerBase
 {
     [HttpGet]

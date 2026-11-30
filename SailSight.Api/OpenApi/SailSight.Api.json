@@ -1,9 +1,8 @@
 {
-  "openapi": "3.1.1",
+  "openapi": "3.1.2",
   "info": {
-    "title": "GetDocument.Insider | v1",
-    "description": "GetDocument Command-line Tool inside man",
-    "version": "1.0"
+    "title": "SailSight.Api | v1",
+    "version": "1.0.0"
   },
   "paths": {
     "/api/v1/admin/boat-class-requests": {
@@ -6925,10 +6924,10 @@
   },
   "tags": [
     {
-      "name": "AdminBoatClassRequests"
+      "name": "Admin"
     },
     {
-      "name": "Admin"
+      "name": "AdminBoatClassRequests"
     },
     {
       "name": "AdminInvitations"
@@ -6940,10 +6939,10 @@
       "name": "AuthProviders"
     },
     {
-      "name": "BoatClasses"
+      "name": "BoatClassRequests"
     },
     {
-      "name": "BoatClassRequests"
+      "name": "BoatClasses"
     },
     {
       "name": "Boats"
