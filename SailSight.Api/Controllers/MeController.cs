@@ -1,5 +1,4 @@
 using SailSight.Api.Helpers;
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -15,10 +14,9 @@ using SailSight.Shared.Dtos.Teams;
 
 namespace SailSight.Api.Controllers;
 
-[ApiVersion("1.0")]
 [ApiController]
 [Authorize]
-[Route("api/v{version:apiVersion}/me")]
+[Route("api/v1/me")]
 public class MeController(
     AppDbContext db,
     IServiceProvider services,

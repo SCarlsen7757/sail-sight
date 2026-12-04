@@ -1,5 +1,4 @@
 using SailSight.Api.Helpers;
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -13,10 +12,9 @@ using SailSight.Shared.Dtos.Admin;
 
 namespace SailSight.Api.Controllers;
 
-[ApiVersion("1.0")]
 [ApiController]
 [Authorize(Roles = AuthConstants.AdminRole)]
-[Route("api/v{version:apiVersion}/admin/users")]
+[Route("api/v1/admin/users")]
 public class AdminController(
     AppDbContext db,
     UserManager<AppUser> userManager,
