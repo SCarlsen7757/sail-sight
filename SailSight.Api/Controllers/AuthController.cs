@@ -1,4 +1,3 @@
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -14,9 +13,8 @@ using SailSight.Shared.Dtos.Auth;
 
 namespace SailSight.Api.Controllers;
 
-[ApiVersion("1.0")]
 [ApiController]
-[Route("api/v{version:apiVersion}/auth")]
+[Route("api/v1/auth")]
 public class AuthController(
     AppDbContext db,
     UserManager<AppUser> userManager,

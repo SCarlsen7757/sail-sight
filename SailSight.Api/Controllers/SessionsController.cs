@@ -2,7 +2,6 @@ using SailSight.Api.Helpers;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Security.Cryptography;
 using Npgsql;
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -20,9 +19,8 @@ using Vakaros.Vkx.Parser.NET;
 
 namespace SailSight.Api.Controllers;
 
-[ApiVersion("1.0")]
 [ApiController]
-[Route("api/v{version:apiVersion}/sessions")]
+[Route("api/v1/sessions")]
 public class SessionsController(
     AppDbContext db,
     VkxIngestionService ingestionService,
