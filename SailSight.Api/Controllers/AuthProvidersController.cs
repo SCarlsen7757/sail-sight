@@ -1,4 +1,3 @@
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SailSight.Api.Auth;
@@ -6,8 +5,8 @@ using SailSight.Shared.Dtos.Auth;
 
 namespace SailSight.Api.Controllers;
 
-[ApiController, ApiVersion("1.0"), AllowAnonymous]
-[Route("api/v{version:apiVersion}/auth/providers")]
+[ApiController, AllowAnonymous]
+[Route("api/v1/auth/providers")]
 public class AuthProvidersController(AuthOptions options) : ControllerBase
 {
     [HttpGet]

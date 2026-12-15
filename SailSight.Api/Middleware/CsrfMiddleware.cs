@@ -11,7 +11,8 @@ namespace SailSight.Api.Middleware;
 /// </summary>
 public sealed class CsrfMiddleware(RequestDelegate next)
 {
-    private static readonly HashSet<string> SafeMethods = new(StringComparer.OrdinalIgnoreCase) { "GET", "HEAD", "OPTIONS" };
+    private static readonly HashSet<string> SafeMethods =
+        [with(StringComparer.OrdinalIgnoreCase), "GET", "HEAD", "OPTIONS"];
 
     public async Task InvokeAsync(HttpContext ctx)
     {

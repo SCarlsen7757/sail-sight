@@ -10,7 +10,7 @@ $env:Auth__Admin__Password = $testPassword
 $env:Web__PublicBaseUrl = 'http://localhost:18081'
 $env:TrustedProxies__0 = '127.0.0.1'
 $env:SKIP_DB_MIGRATION = 'false'
-$apiProcess = Start-Process dotnet -ArgumentList 'bin/Debug/net10.0/SailSight.Api.dll' -WorkingDirectory "$repoPath/SailSight.Api" -WindowStyle Hidden -PassThru -RedirectStandardOutput "$repoPath/api-runtime.txt" -RedirectStandardError "$repoPath/api-runtime-error.txt"
+$apiProcess = Start-Process dotnet -ArgumentList 'bin/Debug/net11.0/SailSight.Api.dll' -WorkingDirectory "$repoPath/SailSight.Api" -WindowStyle Hidden -PassThru -RedirectStandardOutput "$repoPath/api-runtime.txt" -RedirectStandardError "$repoPath/api-runtime-error.txt"
 $apiProcess.Id | Set-Content -LiteralPath "$repoPath/.security-api.pid"
 $env:NODE_ENV = 'production'
 $env:API_BASE_URL = 'http://127.0.0.1:18080'

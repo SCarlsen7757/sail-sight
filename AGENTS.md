@@ -72,7 +72,7 @@ npm run e2e:down      # stop the stack and delete its database
 ## Architecture
 
 ```
-Next.js 16 (Web)  ──HTTP/JSON──►  ASP.NET Core 10 (Api)  ──EF Core──►  TimescaleDB
+Next.js 16 (Web)  ──HTTP/JSON──►  ASP.NET Core 11 (Api)  ──EF Core──►  TimescaleDB
                                           ▲
                                   VkxIngestionService
                                           │ parses
@@ -80,7 +80,7 @@ Next.js 16 (Web)  ──HTTP/JSON──►  ASP.NET Core 10 (Api)  ──EF Core
 ```
 
 - **`Vakaros.Vkx.Parser.NET`** — NuGet package ([repo](https://github.com/SCarlsen7757/Vakaros.Vkx.Parser.NET), beta 0.x) that decodes the VKX 1.4 format (little-endian, fixed-size rows keyed by a `U1` type byte; spec in the package repo's `vkx_format.md`). Parser fixes go in that repo, not here. Records expose each measured value in SI and imperial units (`WindDirectionRadians`, `SpeedOverGroundKnots`, …); **ingestion must always read the SI properties**. Only VKX 1.4 files are accepted: `VkxIngestionValidator` throws `VkxUnsupportedVersionException` for other versions (400 `unsupported_vkx_version`).
-- **`SailSight.Api`** — ASP.NET Core 10 REST API. Handles ingestion, race detection, auth, and all CRUD. Compose runs migrations/bootstrap in a one-shot `--migrate-only` service and disables runtime API migrations. Host startup migrates only with `LocalProfile=true` and `Database:AutoMigrate` enabled (defaults to true locally). `SKIP_DB_MIGRATION=true` skips database initialization for OpenAPI generation.
+- **`SailSight.Api`** — ASP.NET Core 11 REST API. Handles ingestion, race detection, auth, and all CRUD. Compose runs migrations/bootstrap in a one-shot `--migrate-only` service and disables runtime API migrations. Host startup migrates only with `LocalProfile=true` and `Database:AutoMigrate` enabled (defaults to true locally). `SKIP_DB_MIGRATION=true` skips database initialization for OpenAPI generation.
 - **`SailSight.Shared`** — DTOs shared between the API and web (record types in `Dtos/`). Never add domain logic here.
 - **`SailSight.Web`** — Next.js 16 App Router frontend. Server-side API calls use `API_BASE_URL`; client-side calls use the same-origin `/api/*` proxy. Start through `entry-server.mjs` (`npm run dev` / `npm start`) to retain forwarding-header validation. Public runtime configuration (currently `CARTO_API_KEY`) is read per request by `src/app/api/config/route.ts` and consumed through `useRuntimeConfig()` — never add a `NEXT_PUBLIC_*` variable, which would bake the value into the client bundle and make the published image un-reconfigurable.
 
@@ -120,7 +120,7 @@ Races are detected from `RaceTimerEvent` records embedded in the VKX file (event
 
 ### API
 
-- **URL-segment versioning**: all routes are prefixed `/api/v{version}/...` (currently `v1`). Controllers use `[ApiVersion("1.0")]` and `[Route("api/v{version:apiVersion}/...")]`.
+- **URL-segment versioning**: controllers use literal `/api/v1/...` routes. ASP.NET Core generates the single `v1` OpenAPI document.
 - **Authentication modes**: configured via `Auth__Mode`. `MultiUser` (default) uses ASP.NET Identity + cookie auth. PAT/bearer authentication is removed (future work: GitHub issue #4). `SingleUser` skips Identity registration and uses a synthetic system user (`AuthConstants.SystemUserId`); it requires the explicit localhost profile and rejects databases containing other users or their data.
 - **Login sessions**: in `MultiUser` mode each sign-in creates a `login_sessions` row (`LoginSessionStore`) whose id travels in the auth cookie. A cookie is only accepted while its row exists, so logout revokes that device alone; changing the security stamp still revokes every device. The cookie is renewed only by sliding expiration, never on every response.
 - **Origin and CSRF**: unsafe requests must supply `Origin` matching `Web:PublicBaseUrl`. `CsrfMiddleware` also requires `X-CSRF-Token` matching the `sailsight.csrf` cookie for authenticated mutations, including the synthetic SingleUser principal. Anonymous login/setup requests still require the origin check. Use the shared browser request helpers.

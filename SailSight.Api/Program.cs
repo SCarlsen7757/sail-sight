@@ -1,7 +1,6 @@
 using System.Net;
 using System.Security.Claims;
 using Microsoft.AspNetCore.HttpOverrides;
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -11,6 +10,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Microsoft.OpenApi;
 using Scalar.AspNetCore;
 using System.Threading.RateLimiting;
 using SailSight.Api.Audit;
@@ -48,21 +48,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 var corsOptions = builder.Configuration.GetSection("Cors").Get<CorsOptions>() ?? new CorsOptions();
 
 builder.Services.AddControllers();
-builder.Services
-    .AddApiVersioning(opts =>
-    {
-        opts.DefaultApiVersion = new ApiVersion(1, 0);
-        opts.AssumeDefaultVersionWhenUnspecified = true;
-        opts.ReportApiVersions = true;
-        opts.ApiVersionReader = new UrlSegmentApiVersionReader();
-    })
-    .AddApiExplorer(opts =>
-    {
-        opts.GroupNameFormat = "'v'VVV";
-        opts.SubstituteApiVersionInUrl = true;
-    })
-    .AddMvc()
-    .AddOpenApi();
+builder.Services.AddOpenApi("v1", options => options.OpenApiVersion = OpenApiSpecVersion.OpenApi3_1);
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddResponseCompression(opts =>
@@ -300,7 +286,7 @@ if (migrateOnly) return;
 // ── Pipeline ─────────────────────────────────────────────────────────────
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi().WithDocumentPerVersion();
+    app.MapOpenApi();
     app.MapScalarApiReference();
     app.MapGet("/", ctx => { ctx.Response.Redirect("/scalar/v1"); return Task.CompletedTask; });
     app.MapGet("/swagger", ctx => { ctx.Response.Redirect("/scalar/v1"); return Task.CompletedTask; });

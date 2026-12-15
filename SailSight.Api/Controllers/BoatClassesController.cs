@@ -1,5 +1,4 @@
 using SailSight.Api.Helpers;
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -10,9 +9,8 @@ using SailSight.Shared.Dtos.BoatClasses;
 
 namespace SailSight.Api.Controllers;
 
-[ApiVersion("1.0")]
 [ApiController]
-[Route("api/v{version:apiVersion}/boat-classes")]
+[Route("api/v1/boat-classes")]
 public class BoatClassesController(AppDbContext db) : ControllerBase
 {
     [HttpGet]

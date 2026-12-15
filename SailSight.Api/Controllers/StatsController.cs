@@ -1,4 +1,3 @@
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -7,10 +6,9 @@ using SailSight.Shared.Dtos.Stats;
 
 namespace SailSight.Api.Controllers;
 
-[ApiVersion("1.0")]
 [ApiController]
 [AllowAnonymous]
-[Route("api/v{version:apiVersion}/stats")]
+[Route("api/v1/stats")]
 public class StatsController(AppDbContext db) : ControllerBase
 {
     [HttpGet]

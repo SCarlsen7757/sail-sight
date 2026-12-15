@@ -1,5 +1,4 @@
 using SailSight.Api.Helpers;
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -12,10 +11,9 @@ using SailSight.Api.Services;
 
 namespace SailSight.Api.Controllers;
 
-[ApiVersion("1.0")]
 [ApiController]
 [Authorize(Roles = AuthConstants.AdminRole)]
-[Route("api/v{version:apiVersion}/admin/boat-class-requests")]
+[Route("api/v1/admin/boat-class-requests")]
 public class AdminBoatClassRequestsController(AppDbContext db, ICurrentUser currentUser, NotificationBus notificationBus) : ControllerBase
 {
     [HttpGet]

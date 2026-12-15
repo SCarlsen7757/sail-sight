@@ -1,6 +1,5 @@
 using SailSight.Api.Helpers;
 using System.Security.Cryptography;
-using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -13,10 +12,9 @@ using SailSight.Shared.Dtos.Admin;
 
 namespace SailSight.Api.Controllers;
 
-[ApiVersion("1.0")]
 [ApiController]
 [Authorize(Roles = AuthConstants.AdminRole)]
-[Route("api/v{version:apiVersion}/admin/invitations")]
+[Route("api/v1/admin/invitations")]
 public class AdminInvitationsController(
     AppDbContext db,
     IAuditService audit,
