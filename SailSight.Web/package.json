@@ -27,7 +27,7 @@
     "echarts": "6.1.0",
     "echarts-for-react": "3.1.0",
     "leaflet": "1.9.4",
-    "lucide-react": "1.94.0",
+    "lucide-react": "1.96.0",
     "ml-savitzky-golay": "5.0.0",
     "next": "16.5.3",
     "next-themes": "0.4.6",
@@ -37,7 +37,7 @@
     "react-dom": "19.3.1",
     "react-leaflet": "5.0.0",
     "simplify-js": "1.2.4",
-    "zustand": "5.1.0"
+    "zustand": "5.1.1"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
